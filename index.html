@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D 打印计费平台</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+      background: linear-gradient(180deg, #f8fafc 0%, #eef4ff 100%);
+      color: #0f172a;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 28px 20px 40px;
+    }
+    .hero {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-radius: 28px;
+      padding: 30px;
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
+      margin-bottom: 26px;
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: 36px;
+      line-height: 1.2;
+    }
+    .hero p {
+      margin: 12px 0 0;
+      font-size: 15px;
+      color: #475569;
+      line-height: 1.7;
+      max-width: 760px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 28px;
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
+      overflow: hidden;
+    }
+    .card-header {
+      padding: 24px 26px 0;
+      font-size: 22px;
+      font-weight: 700;
+    }
+    .card-body {
+      padding: 26px;
+    }
+    .section {
+      margin-bottom: 22px;
+    }
+    .section:last-child {
+      margin-bottom: 0;
+    }
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #334155;
+    }
+    input[type="number"] {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1px solid #dbe3ef;
+      border-radius: 16px;
+      font-size: 16px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+      background: #fff;
+    }
+    input[type="number"]:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+      transform: translateY(-1px);
+    }
+    input[type="range"] {
+      width: 100%;
+      margin-top: 14px;
+    }
+    .hint {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #64748b;
+      line-height: 1.6;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .stat-box {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 28px;
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
+      padding: 26px;
+      min-height: 170px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .stat-title {
+      color: #64748b;
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+    .stat-value {
+      font-size: 34px;
+      font-weight: 700;
+      line-height: 1.25;
+      word-break: break-word;
+    }
+    .sub-note {
+      margin-top: 10px;
+      font-size: 13px;
+      color: #64748b;
+      line-height: 1.6;
+    }
+    .placeholder-box {
+      margin-top: 24px;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 28px;
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
+      padding: 26px;
+    }
+    .placeholder-box h2 {
+      margin: 0 0 12px;
+      font-size: 22px;
+    }
+    .placeholder-box p {
+      margin: 0;
+      font-size: 14px;
+      color: #475569;
+      line-height: 1.8;
+    }
+    .pill {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    @media (max-width: 960px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .stats {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 {
+        font-size: 30px;
+      }
+      .stat-box {
+        min-height: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="hero">
+      <h1>3D 打印计费平台</h1>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <div class="card-header">报价查询</div>
+        <div class="card-body">
+          <div class="section">
+            <label for="weight">打印重量 (g)</label>
+            <input id="weight" type="number" min="0" value="100" />
+            <input id="weightRange" type="range" min="0" max="2000" step="1" value="100" />
+            <div class="hint">拖动滑块或直接输入重量即可计算报价。计费参数已隐藏在代码中，可手动修改。</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="stats">
+          <div class="stat-box">
+            <div class="stat-title">当前重量</div>
+            <div class="stat-value" id="currentWeight">100 g</div>
+            <div class="sub-note">输入值实时参与报价计算</div>
+          </div>
+
+          <div class="stat-box">
+            <div class="stat-title">单价</div>
+            <div class="stat-value" id="currentUnitPrice">¥ 0.3902 /g</div>
+            <div class="sub-note">按当前代码中的参数计算</div>
+          </div>
+
+          <div class="stat-box">
+            <div class="stat-title">总价</div>
+            <div class="stat-value" id="currentTotalPrice">¥ 49.02</div>
+            <div class="sub-note">按当前代码中的参数计算</div>
+          </div>
+        </div>
+
+        </div>
+    </section>
+  </div>
+
+  <script>
+    const weightInput = document.getElementById('weight');
+    const weightRange = document.getElementById('weightRange');
+    const currentWeight = document.getElementById('currentWeight');
+    const currentUnitPrice = document.getElementById('currentUnitPrice');
+    const currentTotalPrice = document.getElementById('currentTotalPrice');
+
+    function safeNumber(value, fallback = 0) {
+      const num = Number(value);
+      return Number.isFinite(num) && num >= 0 ? num : fallback;
+    }
+
+    async function getPricing(weight) {
+      // 计费参数保留在前端代码中，界面不显示。
+      // 你可以直接在 HTML 里手动修改下面这些值。
+      const K = 0.0005;
+      const BASE_FEE = 10;
+
+      const unitPrice = 0.2 + 0.2 * Math.exp(-K * weight);
+      const totalPrice = weight * unitPrice + BASE_FEE;
+      return { unitPrice, totalPrice };
+    }
+
+    async function updateView() {
+      const weight = safeNumber(weightInput.value);
+      weightInput.value = weight;
+      weightRange.value = Math.min(weight, 2000);
+      currentWeight.textContent = `${weight.toFixed(0)} g`;
+
+      const pricing = await getPricing(weight);
+      currentUnitPrice.textContent = `¥ ${Number(pricing.unitPrice).toFixed(4)} /g`;
+      currentTotalPrice.textContent = `¥ ${Number(pricing.totalPrice).toFixed(2)}`;
+    }
+
+    weightInput.addEventListener('input', updateView);
+    weightRange.addEventListener('input', function () {
+      weightInput.value = this.value;
+      updateView();
+    });
+
+    updateView();
+  </script>
+</body>
+</html>
